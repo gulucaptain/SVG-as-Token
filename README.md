@@ -7,6 +7,7 @@ Haoyu Zhao<sup>1</sup>, Xudong Wang<sup>2</sup>, Teresa Lyu<sup>2*</sup>, Ziyi Y
 
 <p align="center">
 <a href="https://huggingface.co/gulucaptain/SVG-as-Token"><img alt="Weights" src="https://img.shields.io/badge/%F0%9F%A4%97%20Weights-SVG--as--Token-yellow"></a>
+<a href="https://huggingface.co/datasets/gulucaptain/SVG-as-Token-Data"><img alt="Data" src="https://img.shields.io/badge/%F0%9F%A4%97%20Data-SVG--as--Token--Data-yellow"></a>
 <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache%202.0-blue"></a>
 </p>
 
@@ -143,7 +144,14 @@ The language models are never trained. Only the decoder is, and the encoder of t
 
 ### Data
 
-The training data is not released. The paper uses Pexels photos, COCO train2017 and ADE20K. `DATA` (default `data/`) has this layout, where `<pp>` is the first two hex digits of `sha1(id)`:
+The training pairs are at [`gulucaptain/SVG-as-Token-Data`](https://huggingface.co/datasets/gulucaptain/SVG-as-Token-Data): 296,427 photos from Pexels, COCO train2017 and ADE20K with their semantic SVG and captions, download links for Pexels and COCO, and the full SVG traces of the Pexels photos. They are for non-commercial research only, and the photos keep the terms of their sources. The download is about 152 GB and takes at least as much space again once unpacked:
+
+```bash
+hf download gulucaptain/SVG-as-Token-Data --repo-type dataset --local-dir SVG-as-Token-Data
+.venv/bin/python SVG-as-Token-Data/unpack.py --out data
+```
+
+This fills `DATA` (default `data/`) with everything that the decoder and encoder training below needs, where `<pp>` is the first two hex digits of `sha1(id)`:
 
 ```
 index.parquet                        id, w, h, caption, split
@@ -155,6 +163,11 @@ drafts_24k/<pp>/<id>.svg             semantic SVG of 24,000 photos (stage 1)
 gt/                                  COCO and ADE20K with annotated regions
 encoder_c2/, encoder_c3/             training pairs of the encoder
 ```
+
+`encoder_c2/` and `encoder_c3/` are built by the encoder commands below.
+
+<details>
+<summary>Build the data from your own photos</summary>
 
 You provide `index.parquet`, `photos/` and `svgs/`. The rest is built with:
 
@@ -172,6 +185,7 @@ $P gt-drafts --gt data/gt                                            # also writ
 ```
 
 `panoptic_train2017.zip` is inside COCO's `panoptic_annotations_trainval2017.zip`. `annotations_instance` is the ADE20K instance archive of the SceneParsing benchmark.
+</details>
 
 ### Decoder
 
@@ -224,4 +238,4 @@ Stages c3 and c5 start from the released LoRA of the stage before; set `INIT` to
 
 ## License
 
-The code and the decoder weights are released under [Apache 2.0](LICENSE). The encoder is derived from [Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG) and keeps its MIT license. The decoder runs on [FLUX.2 [klein]](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B) (Apache 2.0). The segmentation and language models have their own licenses.
+The code and the decoder weights are released under [Apache 2.0](LICENSE). The encoder is derived from [Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG) and keeps its MIT license. The decoder runs on [FLUX.2 [klein]](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B) (Apache 2.0). The segmentation and language models have their own licenses, and so do the photos of the training data.
