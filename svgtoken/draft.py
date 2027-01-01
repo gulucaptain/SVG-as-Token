@@ -24,7 +24,7 @@ from svgtoken.svg.svgio import parse, viewbox
 GRID = 256
 EPS_STEPS = (3.0, 4.0, 6.0, 8.0, 12.0)
 BUDGET = 0.10
-FULL_SVG_TOKENS = 9160  # median length of a full Unlimited-SVG output on COCO val, for photos without one
+FULL_SVG_TOKENS = {"coco": 9160, "ade": 8829}  # median full Unlimited-SVG output on the val sets
 ROOT = re.compile(r"<svg\b[^>]*>")
 
 

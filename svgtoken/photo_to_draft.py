@@ -19,9 +19,11 @@ def main():
     ap.add_argument("--vocab", choices=["coco", "ade"], default="coco", help="class names: 133 of COCO or 150 of ADE20K")
     ap.add_argument("--segmenter", choices=["m2f", "oneformer", "eomt"], default="m2f")
     ap.add_argument("--no-caption", action="store_true", help="leave <desc> out (no Qwen2.5-VL needed)")
-    ap.add_argument("--budget", type=float, default=BUDGET * FULL_SVG_TOKENS, help="most tokens a draft may take")
+    ap.add_argument("--budget", type=float, default=None,
+                    help="most tokens a draft may take (default: 916 with --vocab coco, 883 with ade)")
     ap.add_argument("--boxes", action="store_true", help="rectangles instead of polygons")
     a = ap.parse_args()
+    budget = BUDGET * FULL_SVG_TOKENS[a.vocab] if a.budget is None else a.budget
     from svgtoken.segment import Segmenter
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -39,7 +41,7 @@ def main():
     for p in a.photos:
         im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
         L, segs = seg(im)
-        svg, _, n = build(photo_root(*im.size) + "</svg>", *regions_of(L, segs, im), a.budget, short(caps.get(p, "")))
+        svg, _, n = build(photo_root(*im.size) + "</svg>", *regions_of(L, segs, im), budget, short(caps.get(p, "")))
         (out / f"{Path(p).stem}.svg").write_text(to_boxes(svg) if a.boxes else svg)
         print(f"{p}: {n} regions", flush=True)
 

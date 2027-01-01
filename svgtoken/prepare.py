@@ -26,9 +26,9 @@ import numpy as np
 from PIL import Image
 
 from svgtoken.config import ASSETS, read_jsonl, shard
-from svgtoken.draft import BUDGET, build, ntok, photo_root, regions_of, short
+from svgtoken.draft import BUDGET, FULL_SVG_TOKENS, build, ntok, photo_root, regions_of, short
 
-FULL_TOKENS = {"cocotr": 9160, "adetr": 8829}  # median length of full SVGs on COCO val and ADE20K val
+FULL_TOKENS = {"cocotr": FULL_SVG_TOKENS["coco"], "adetr": FULL_SVG_TOKENS["ade"]}
 RAW_ROOT = '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">'
 
 

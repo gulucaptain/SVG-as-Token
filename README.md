@@ -28,7 +28,7 @@ Image tokens need not be learned. **SVG-as-Token** writes an image as *semantic 
 
 ![Overview of SVG-as-Token](assets/framework.png)
 
-- **Semantic SVG.** A panoptic segmentation model turns a photo into paths. To meet the token budget, outlines are simplified first and the smallest regions are dropped last.
+- **Semantic SVG.** A panoptic segmentation model turns a photo into paths. To meet the token budget, outlines are simplified first. Only if that is not enough are regions dropped, starting with the smallest.
 - **Dual-conditioned decoder.** FLUX.2 [klein] 4B with LoRA. The rendered paths give the geometry, the class names and the description give the semantics.
 - **Outline coarsening.** In training, outlines are randomly replaced by boxes, hulls and ellipses while the target stays the original photo, so the decoder also accepts the crude shapes that a language model writes.
 - **Self-correction.** A generated image is turned back into semantic SVG, and the language model compares it with its plan and corrects it.
@@ -50,9 +50,11 @@ The code calls a semantic SVG a *draft*.
 | Task | SVG-as-Token | Reference |
 |---|---|---|
 | Reconstruction, COCO, PQ ↑ | **36.8** with 608 tokens | 36.4, full SVG trace with 9,068 tokens |
-| CV-Bench 2D, Qwen3-8B without the image ↑ | **67.7%** | 50.4%, short caption |
+| CV-Bench 2D, Qwen3-8B without the image ↑ | **67.7%** | 50.4%, short caption; 57.2%, short caption with red box; 68.8%, detailed caption with red box |
 | VQAv2, mean of six frozen models ↑ | **41%**, or **51%** with a one-sentence description | 31%, question only |
 | GenEval, Qwen3-32B writing rectangles ↑ | **81.4%**, or **84.3%** after one round of self-correction | 82.2%, FLUX.2 [klein] |
+
+Some CV-Bench questions refer to a red box. Its position is part of our input and of the two captions with red box, but not of the plain short caption. The 67.7% is without the description in the SVG (`--no-caption`); with it, the result is 67.1%.
 
 The GenEval numbers are those of the released decoder. A second training seed reaches 78.1% without self-correction, and the mean of both is 79.8%.
 
@@ -92,7 +94,7 @@ Every option that takes weights accepts a local file or a path in that repositor
 .venv-vllm/bin/python -m svgtoken.answer "Where is the dog relative to the bench?" --svg out/drafts/park.svg --choices left right
 ```
 
-With `--choices` the model reasons before it answers, as on CV-Bench; without them it gives a word or a short phrase, as on VQAv2. `--questions file.jsonl` answers many questions at once; its format is in the header of [`answer.py`](svgtoken/answer.py). `photo_to_draft --no-caption` leaves out the description, and then no vision-language model is involved.
+With `--choices` the model reasons before it answers, as on CV-Bench; without them it gives a word or a short phrase, as on VQAv2. `--questions file.jsonl` answers many questions at once; its format is in the header of [`answer.py`](svgtoken/answer.py). `photo_to_draft --no-caption` leaves out the description, and then no vision-language model is involved. Use it to match the CV-Bench result above.
 
 ### Generation: prompt → SVG → photo
 
