@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 1024 1024">
+<desc>A close-up of a hot dog with toppings, onion rings, and a drink from Ted&#x27;s, all on a dark table under dim, warm lighting.</desc>
+<g transform="matrix(4 0 0 4 0 0)" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" fill-rule="evenodd">
+<rect width="256" height="256" fill="#5a6c52"/>
+<path color="#56745c" data-sem="dining table" d="M12 94l96 34 24 14 38 10 18 22-22 26-84-22-24-14-44-12zM36 70l18-2 14 8-8 26-12 0-10-6-6-18zM10 72l0 174 232-2 4-120-10-6-20 38-22 4-6-14-18-8 6-58-6-4-42 12-36-28z"/>
+<path color="#545520" data-sem="hot dog" d="M12 94l2 58 44 10 24 14 84 24 20-26-16-22-38-10-24-14z"/>
+<path color="#285038" data-sem="cup" d="M226 30l-28 0-14 6-4 14-10 88 18 8 6 12 22-2 30-54 2-62z"/>
+<path color="#72754a" data-sem="paper" d="M198 28l-12-8 2-10-6 0-2 10-40-4-30 6-16 16-2 22 20 14 2-6-6-6 8-14 8 2 2-8-4-8 30-10 4 6 12 0 6 8 8 2z"/>
+<path color="#32502e" data-sem="cup" d="M36 72l-2 6 4 18 10 6 12-2 6-24-12-8z"/>
+</g></svg>

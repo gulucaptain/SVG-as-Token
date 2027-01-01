@@ -1,0 +1,16 @@
+# encoder training and merging, in an environment of its own: the model code of Unlimited-SVG needs this transformers
+torch==2.14.0
+torchvision==0.29.0
+transformers==4.46.3
+tokenizers==0.20.3
+huggingface-hub==0.36.2
+safetensors
+einops
+addict
+easydict
+requests
+numpy
+Pillow
+lxml
+opencv-python-headless
+resvg-py==0.5.0

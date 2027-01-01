@@ -1,0 +1,5 @@
+# LLM planner, self-check and encoder server
+vllm==0.33.0
+lxml
+opencv-python-headless
+resvg-py==0.5.0

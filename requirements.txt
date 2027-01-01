@@ -1,0 +1,21 @@
+# decoder (inference and training), data preparation, segmentation, captions
+torch==2.14.0
+torchvision==0.29.0
+diffusers==0.43.0
+transformers==5.24.1
+peft
+accelerate
+huggingface-hub
+safetensors
+tokenizers
+sentencepiece
+protobuf
+einops
+scipy
+numpy
+pandas
+pyarrow
+Pillow
+opencv-python-headless
+lxml
+resvg-py==0.5.0
